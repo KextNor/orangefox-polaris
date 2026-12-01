@@ -3,7 +3,7 @@ name: Build OrangeFox Recovery for polaris
 on:
   workflow_dispatch:
   push:
-    branches: [ main, fox_16.0 ]
+    branches: [ main ]
 
 permissions:
   contents: write

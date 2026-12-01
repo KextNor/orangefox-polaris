@@ -3,11 +3,11 @@
 >
 > **维护者：ZiLing_Fox** —— 遇到任何问题千万要提 [Issue](https://github.com/KextNor/orangefox-polaris/issues/new?template=bug_report.yml) 告诉开发者，不然就没法修 bug 了 xwx
 
-# OrangeFox Recovery R12 for Xiaomi Mi MIX 2S (polaris)
+# OrangeFox Recovery for Xiaomi Mi MIX 2S (polaris)
 
-非官方（Unofficial）的 OrangeFox Recovery R12 构建，设备树 + GitHub Actions 自动编译。
+非官方（Unofficial）的 OrangeFox Recovery 构建，设备树 + GitHub Actions 自动编译。
 
-- 源码基线：OrangeFox `fox_12.1`（`FOX_INTERNAL_RELEASE = R12.0`）
+- 源码基线：OrangeFox `fox_16.0`（`FOX_INTERNAL_RELEASE = R12.0`）
 - 版本号：`R12.0_1`
 - 维护者：ZiLing_Fox
 - 我的目标/计划都会在我创建的issues提出，大家有什么意见都可以在我的issues下面提出，但是bug，必须新建一个issue，我的issue不予回答ovo
@@ -92,7 +92,7 @@ fastboot boot OrangeFox-R12.0_1-Unofficial-polaris.img
 |------|-------------|
 | 卡在 `sending 'recovery'` | 换 USB 2.0 口、原装线，或改用方式 C |
 | 刷入成功但按键进不去、黑屏重启 | 用方式 C 临时启动后，在 Recovery 内刷入镜像 |
-| 能进 Recovery 但看不到内部存储 | `/data` 未能解密。本构建基于 `fox_12.1`，对 Android 15（如 LineageOS 22.x）的 FBE 可能不兼容 |
+| 能进 Recovery 但看不到内部存储 | `/data` 未能解密。本构建使用 keymaster 4.0 路径，若 ROM 的 FBE 版本较新仍可能不兼容 |
 | 刷完重启又变成官方 Recovery | MIUI/HyperOS 会还原 recovery，刷完请立即进入并刷一次 OrangeFox zip |
 
 ### 8. 回退
@@ -107,7 +107,7 @@ fastboot boot OrangeFox-R12.0_1-Unofficial-polaris.img
 |------|-----|
 | 发行版本 | R12.0_1 |
 | 构建类型 | Unofficial |
-| 源码分支 | fox_12.1 |
+| 源码分支 | fox_16.0 |
 | 维护者 | ZiLing_Fox |
 
 `FixN-` 前缀只是 GitHub Release 的发布序号，不影响 Recovery 内部显示的版本号。
@@ -143,18 +143,19 @@ fastboot boot OrangeFox-R12.0_1-Unofficial-polaris.img
 mkdir ~/OrangeFox_sync && cd ~/OrangeFox_sync
 git clone https://gitlab.com/OrangeFox/sync.git
 cd sync
-./orangefox_sync.sh --branch 12.1 --path ~/fox_12.1
+./orangefox_sync.sh --branch 16.0 --path ~/fox_16.0
 
-# 放置设备树（vendorsetup.sh 会自动克隆 sdm845-common）
-cd ~/fox_12.1
+# 放置设备树（polaris 无官方 fox_16.0 分支，以 fox_12.1 为底；sdm845-common 用 fox_16.0）
+cd ~/fox_16.0
 git clone https://gitlab.com/OrangeFox/device/polaris.git -b fox_12.1 device/xiaomi/polaris
+git clone https://gitlab.com/OrangeFox/device/sdm845-common.git -b fox_16.0 device/xiaomi/sdm845-common
 
 # 编译
 export ALLOW_MISSING_DEPENDENCIES=true
 export FOX_BUILD_DEVICE=polaris
 export LC_ALL="C"
 source build/envsetup.sh
-lunch twrp_polaris-eng
+lunch twrp_polaris-bp2a-eng
 mka adbd recoveryimage
 ```
 
