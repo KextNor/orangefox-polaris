@@ -40,6 +40,12 @@ fastboot flash recovery OrangeFox-R12.0_1-Unofficial-polaris.img
 fastboot reboot recovery
 ```
 
+> **关键一步：进 Recovery 后一定要再刷一次 `.zip`（或开启「激进关闭原厂 Recovery 还原」）。**
+> 类原生 ROM（LineageOS 等）在 `/system/recovery-from-boot.p` 里带着 ROM 自带的 recovery，
+> 每次正常开机都会把 recovery 分区还原成 ROM 自带的 Recovery。只 fastboot 刷 img 不会改 ROM，
+> 所以会出现"有时是 OrangeFox、有时又变回 LOS Recovery"。刷一次 zip（安装器会删除
+> `recovery-from-boot.p`）或开启上述设置后才会真正固定。
+
 ### 4. 方式 B：刷 zip（已有 Recovery 时最稳）
 
 把 `.zip` 拷进手机，在现有 Recovery 里直接选它安装。
@@ -94,6 +100,7 @@ fastboot boot OrangeFox-R12.0_1-Unofficial-polaris.img
 | 刷入成功但按键进不去、黑屏重启 | 用方式 C 临时启动后，在 Recovery 内刷入镜像 |
 | 能进 Recovery 但看不到内部存储 | `/data` 未能解密。本构建使用 keymaster 4.0 路径，若 ROM 的 FBE 版本较新仍可能不兼容 |
 | 刷完重启又变成官方 Recovery | MIUI/HyperOS 会还原 recovery，刷完请立即进入并刷一次 OrangeFox zip |
+| 类原生 ROM 覆盖 Recovery（"有时能进、有时变回 LOS Recovery"） | LineageOS / RisingOS / Pixel Experience 在 `/system/recovery-from-boot.p` 里带有 ROM 自带的 recovery，正常开机就会还原。fastboot 刷 img 不会改 ROM，必须进 OrangeFox 后刷一次 `.zip`（安装器删除 `recovery-from-boot.p`），或在高级设置开启「激进关闭原厂 Recovery 还原」 |
 
 ### 8. 回退
 
